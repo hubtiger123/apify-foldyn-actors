@@ -1,0 +1,17 @@
+{
+  "name": "rigid-box-dieline-generator",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Generate a print-ready SVG dieline for a two-piece rigid box from inner dimensions. Cut, score, wrap-paper and safe-zone lines included.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run-tests.js"
+  },
+  "dependencies": {
+    "apify": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "packaging-artwork-preflight-checker",
+  "title": "Packaging Artwork Preflight Checker (PDF/PNG/JPEG)",
+  "description": "Check packaging artwork before print: effective DPI, bleed, trim box, colour mode, fonts and PDF/X identification, with plain-English fixes.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "ECOMMERCE"
+  ],
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 120
+  }
+}

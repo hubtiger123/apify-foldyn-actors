@@ -1,0 +1,52 @@
+{
+  "title": "Preflight input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "fileUrl": {
+      "title": "Artwork file URL",
+      "type": "string",
+      "description": "Public URL of a PDF, PNG or JPEG artwork file",
+      "editor": "textfield"
+    },
+    "fileUrls": {
+      "title": "Artwork file URLs (batch)",
+      "type": "array",
+      "description": "Check several files in one run",
+      "editor": "stringList"
+    },
+    "fileBase64": {
+      "title": "Artwork file (base64)",
+      "type": "string",
+      "description": "Alternative to URL: base64-encoded file content",
+      "editor": "textarea"
+    },
+    "trimWidthMm": {
+      "title": "Trim width (mm)",
+      "type": "number",
+      "description": "Finished width of the printed piece",
+      "prefill": 210
+    },
+    "trimHeightMm": {
+      "title": "Trim height (mm)",
+      "type": "number",
+      "description": "Finished height of the printed piece",
+      "prefill": 297
+    },
+    "requiredBleedMm": {
+      "title": "Required bleed (mm)",
+      "type": "number",
+      "default": 3
+    },
+    "minDpi": {
+      "title": "Minimum effective DPI",
+      "type": "number",
+      "default": 300
+    },
+    "expectCmyk": {
+      "title": "Expect CMYK",
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

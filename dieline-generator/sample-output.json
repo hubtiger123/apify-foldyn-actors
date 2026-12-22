@@ -1,0 +1,53 @@
+[
+  {
+    "boxType": "two-piece rigid box (lid + base)",
+    "input": {
+      "innerLengthMm": 200,
+      "innerWidthMm": 150,
+      "innerHeightMm": 80,
+      "boardThicknessMm": 1.5,
+      "lidHeightRatio": 0.45,
+      "clearanceMm": 1,
+      "wrapTurnInMm": 15
+    },
+    "base": {
+      "panelL": 203,
+      "panelW": 153,
+      "wallH": 80,
+      "netWidth": 363,
+      "netHeight": 313,
+      "outerLengthMm": 203,
+      "outerWidthMm": 153,
+      "boardAreaM2": 0.09
+    },
+    "lid": {
+      "panelL": 208,
+      "panelW": 158,
+      "wallH": 36,
+      "netWidth": 280,
+      "netHeight": 230,
+      "heightMm": 36,
+      "innerLengthMm": 205,
+      "innerWidthMm": 155,
+      "outerLengthMm": 208,
+      "outerWidthMm": 158,
+      "boardAreaM2": 0.06
+    },
+    "wrapPaper": {
+      "lidMm": [
+        310,
+        260
+      ],
+      "baseMm": [
+        393,
+        343
+      ]
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"417mm\" height=\"641mm\" viewBox=\"0 0 417 641\">\n  <rect width=\"100%\" height=\"100%\" fill=\"white\"/>\n  <text x=\"208.5\" y=\"9\" font-family=\"sans-serif\" font-size=\"7\" text-anchor=\"middle\" fill=\"#222\">Two-piece rigid box dieline — inner 200 x 150 x 80 mm, board 1.5 mm</text>\n  <text x=\"208.5\" y=\"16\" font-family=\"sans-serif\" font-size=\"4.5\" text-anchor=\"middle\" fill=\"#555\">red = cut · blue dash = score/fold · green dash = wrap paper edge (turn-in 15 mm) · grey dash = artwork safe zone</text>\n\n  <g>\n    <rect x=\"12\" y=\"20\" width=\"310\" height=\"260\" fill=\"none\" stroke=\"#00a651\" stroke-width=\"0.35\" stroke-dasharray=\"3 2\"/>\n    <polygon points=\"63,35 271,35 271,71 307,71 307,229 271,229 271,265 63,265 63,229 27,229 27,71 63,71\" fill=\"rgba(237,28,36,0.04)\" stroke=\"#ed1c24\" stroke-width=\"0.5\"/>\n    <path d=\"M63 35 V265 M271 35 V265 M27 71 H307 M27 229 H307\" fill=\"none\" stroke=\"#0066cc\" stroke-width=\"0.35\" stroke-dasharray=\"6 3 1 3\"/>\n    <rect x=\"66\" y=\"74\" width=\"202\" height=\"152\" fill=\"none\" stroke=\"#999\" stroke-width=\"0.25\" stroke-dasharray=\"2 2\"/>\n    <text x=\"167\" y=\"16\" font-family=\"sans-serif\" font-size=\"6\" text-anchor=\"middle\" fill=\"#222\">LID — panel 208 x 158 mm, wall 36 mm, net 280 x 230 mm</text>\n    <text x=\"167\" y=\"150\" font-family=\"sans-serif\" font-size=\"5\" text-anchor=\"middle\" fill=\"#666\">safe zone (3 mm inside scores)</text>\n  </g>\n\n  <g>\n    <rect x=\"12\" y=\"280\" width=\"393\" height=\"343\" fill=\"none\" stroke=\"#00a651\" stroke-width=\"0.35\" stroke-dasharray=\"3 2\"/>\n    <polygon points=\"107,295 310,295 310,375 390,375 390,528 310,528 310,608 107,608 107,528 27,528 27,375 107,375\" fill=\"rgba(237,28,36,0.04)\" stroke=\"#ed1c24\" stroke-width=\"0.5\"/>\n    <path d=\"M107 295 V608 M310 295 V608 M27 375 H390 M27 528 H390\" fill=\"none\" stroke=\"#0066cc\" stroke-width=\"0.35\" stroke-dasharray=\"6 3 1 3\"/>\n    <rect x=\"110\" y=\"378\" width=\"197\" height=\"147\" fill=\"none\" stroke=\"#999\" stroke-width=\"0.25\" stroke-dasharray=\"2 2\"/>\n    <text x=\"208.5\" y=\"276\" font-family=\"sans-serif\" font-size=\"6\" text-anchor=\"middle\" fill=\"#222\">BASE — panel 203 x 153 mm, wall 80 mm, net 363 x 313 mm</text>\n    <text x=\"208.5\" y=\"451.5\" font-family=\"sans-serif\" font-size=\"5\" text-anchor=\"middle\" fill=\"#666\">safe zone (3 mm inside scores)</text>\n  </g>\n</svg>",
+    "notes": [
+      "Lid inner size already includes telescoping clearance over the base.",
+      "Artwork: extend background to the green wrap-paper edge; keep text inside the grey safe zone.",
+      "Standard sizes only. Custom structures, spot finishes and print-ready PDF/X-4 platemaking: foldyn.co.uk"
+    ]
+  }
+]

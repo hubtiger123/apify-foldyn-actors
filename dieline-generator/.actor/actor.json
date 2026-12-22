@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "rigid-box-dieline-generator",
+  "title": "Rigid Box Dieline Generator (Two-Piece Lid + Base)",
+  "description": "Generate a print-ready SVG dieline for a two-piece rigid box from inner dimensions. Cut, score, wrap-paper and safe-zone lines included.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "ECOMMERCE"
+  ],
+  "defaultRunOptions": {
+    "memoryMbytes": 256,
+    "timeoutSecs": 120
+  }
+}

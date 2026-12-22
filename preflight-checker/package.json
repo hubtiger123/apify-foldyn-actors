@@ -1,0 +1,17 @@
+{
+  "name": "packaging-artwork-preflight-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Check packaging artwork before print: effective DPI, bleed, trim box, colour mode, fonts and PDF/X identification, with plain-English fixes.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node test/run-tests.js"
+  },
+  "dependencies": {
+    "apify": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

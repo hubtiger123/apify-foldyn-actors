@@ -1,0 +1,48 @@
+[
+  {
+    "source": "base64 upload",
+    "fileSizeBytes": 27766,
+    "verdict": "PRINTABLE WITH WARNINGS",
+    "score": 84,
+    "file": {
+      "format": "PNG",
+      "widthPx": 2600,
+      "heightPx": 3650,
+      "bitDepth": 8,
+      "colorMode": "RGB",
+      "hasAlpha": false,
+      "dpi": 300,
+      "effectiveDpi": 305
+    },
+    "checks": [
+      {
+        "id": "file-format",
+        "status": "warn",
+        "detail": "PNG file.",
+        "fix": "Printers prefer PDF; raster files must carry bleed and 300 DPI."
+      },
+      {
+        "id": "effective-resolution",
+        "status": "pass",
+        "detail": "2600 x 3650 px over 210 x 297 mm trim + 3 mm bleed = 305 effective DPI."
+      },
+      {
+        "id": "aspect-ratio",
+        "status": "pass",
+        "detail": "Artwork ratio 0.7120000000000001 vs trim+bleed ratio 0.713."
+      },
+      {
+        "id": "embedded-dpi",
+        "status": "pass",
+        "detail": "Embedded density 300 DPI."
+      },
+      {
+        "id": "color-mode",
+        "status": "warn",
+        "detail": "Colour mode: RGB.",
+        "fix": "RGB artwork will be converted by the printer; colours may shift. Convert to CMYK and proof."
+      }
+    ],
+    "note": "Lite preflight (header-level). Full 34-item platemaking preflight with dieline, spot separations and PDF/X-4 output: foldyn.co.uk"
+  }
+]

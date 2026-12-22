@@ -1,0 +1,68 @@
+{
+  "title": "Rigid box dieline input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "innerLengthMm": {
+      "title": "Inner length (mm)",
+      "type": "number",
+      "description": "Usable inner length of the base tray, 30-600 mm",
+      "prefill": 200,
+      "minimum": 30,
+      "maximum": 600
+    },
+    "innerWidthMm": {
+      "title": "Inner width (mm)",
+      "type": "number",
+      "description": "Usable inner width of the base tray, 30-600 mm",
+      "prefill": 150,
+      "minimum": 30,
+      "maximum": 600
+    },
+    "innerHeightMm": {
+      "title": "Inner height (mm)",
+      "type": "number",
+      "description": "Base tray wall height, 30-600 mm",
+      "prefill": 80,
+      "minimum": 30,
+      "maximum": 600
+    },
+    "boardThicknessMm": {
+      "title": "Board thickness (mm)",
+      "type": "number",
+      "description": "Greyboard thickness, typically 1.2-2.0 mm",
+      "default": 1.5,
+      "minimum": 0.8,
+      "maximum": 3.5
+    },
+    "lidHeightRatio": {
+      "title": "Lid height ratio",
+      "type": "number",
+      "description": "Lid wall height as a fraction of base height (0.45 = classic shallow lid)",
+      "default": 0.45,
+      "minimum": 0.2,
+      "maximum": 1
+    },
+    "clearanceMm": {
+      "title": "Lid clearance per side (mm)",
+      "type": "number",
+      "description": "Extra room so the lid telescopes over the base",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "wrapTurnInMm": {
+      "title": "Wrap paper turn-in (mm)",
+      "type": "number",
+      "description": "How far the printed wrap paper folds inside the tray",
+      "default": 15,
+      "minimum": 8,
+      "maximum": 30
+    }
+  },
+  "required": [
+    "innerLengthMm",
+    "innerWidthMm",
+    "innerHeightMm"
+  ]
+}

@@ -1,0 +1,71 @@
+import assert from 'node:assert';
+import zlib from 'node:zlib';
+import { preflight, inspectFile } from '../src/preflight.js';
+
+function crc32(buf) {
+    let table = crc32.table;
+    if (!table) {
+        table = crc32.table = [];
+        for (let n = 0; n < 256; n++) {
+            let c = n;
+            for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+            table[n] = c >>> 0;
+        }
+    }
+    let c = 0xffffffff;
+    for (const b of buf) c = table[(c ^ b) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+}
+function chunk(type, data) {
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(body));
+    return Buffer.concat([len, body, crc]);
+}
+function makePng(w, h, dpi) {
+    const sig = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
+    ihdr[8] = 8; ihdr[9] = 2; // 8-bit RGB
+    const phys = Buffer.alloc(9);
+    const ppm = Math.round(dpi / 0.0254);
+    phys.writeUInt32BE(ppm, 0); phys.writeUInt32BE(ppm, 4); phys[8] = 1;
+    const raw = Buffer.alloc(h * (1 + w * 3));
+    return Buffer.concat([sig, chunk('IHDR', ihdr), chunk('pHYs', phys),
+        chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+// 2551x3579 px ≈ A4 + 3mm bleed at 300 DPI, embedded 300 DPI
+const good = preflight(makePng(2600, 3650, 300), { trimWidthMm: 210, trimHeightMm: 297 });
+assert.equal(good.file.format, 'PNG');
+assert.ok(good.file.effectiveDpi >= 295, `eff dpi ${good.file.effectiveDpi}`);
+assert.equal(good.checks.find((c) => c.id === 'effective-resolution').status, 'pass');
+assert.equal(good.checks.find((c) => c.id === 'color-mode').status, 'warn'); // RGB
+
+// Low-res screenshot: must fail resolution
+const bad = preflight(makePng(800, 600, 72), { trimWidthMm: 210, trimHeightMm: 297 });
+assert.equal(bad.verdict, 'NOT PRINT-READY');
+assert.equal(bad.checks.find((c) => c.id === 'effective-resolution').status, 'fail');
+
+// Synthetic PDF with TrimBox/BleedBox (A4 trim, 3mm bleed), PDF/X-4, CMYK + spot
+const mm = (v) => (v * 72 / 25.4).toFixed(2);
+const pdf = Buffer.from(`%PDF-1.6
+1 0 obj << /Type /Page /MediaBox [0 0 ${mm(222)} ${mm(309)}] /TrimBox [${mm(6)} ${mm(6)} ${mm(216)} ${mm(303)}] /BleedBox [${mm(3)} ${mm(3)} ${mm(219)} ${mm(306)}] /Resources << /ColorSpace << /CS1 /DeviceCMYK /CS2 [/Separation /PANTONE_877_C /DeviceCMYK] >> /Font << /F1 << /BaseFont /ABCDEE+Helvetica-Bold /FontDescriptor << /FontFile2 5 0 R >> >> >> >> >> endobj
+2 0 obj << /Type /OutputIntent /S /GTS_PDFX /OutputConditionIdentifier (FOGRA39) >> endobj
+3 0 obj << /GTS_PDFXVersion (PDF/X-4) >> endobj
+%%EOF`, 'latin1');
+const pdfRes = preflight(pdf, { trimWidthMm: 210, trimHeightMm: 297 });
+assert.equal(pdfRes.file.format, 'PDF');
+assert.equal(pdfRes.file.bleedMm, 3);
+assert.equal(pdfRes.checks.find((c) => c.id === 'bleed').status, 'pass');
+assert.equal(pdfRes.checks.find((c) => c.id === 'pdfx').status, 'pass');
+assert.deepEqual(pdfRes.file.spotColors, ['PANTONE_877_C']);
+
+// Garbage file
+assert.equal(inspectFile(Buffer.from('hello world')).format, 'unknown');
+assert.equal(preflight(Buffer.from('hello')).verdict, 'NOT PRINT-READY');
+
+console.log('preflight tests OK');
+console.log(JSON.stringify({ good: { verdict: good.verdict, score: good.score, effDpi: good.file.effectiveDpi },
+    bad: { verdict: bad.verdict, score: bad.score },
+    pdf: { verdict: pdfRes.verdict, score: pdfRes.score, bleedMm: pdfRes.file.bleedMm } }, null, 2));
