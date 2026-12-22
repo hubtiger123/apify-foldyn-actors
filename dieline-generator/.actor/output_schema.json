@@ -1,0 +1,34 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Dieline output",
+  "properties": {
+    "boxType": {
+      "type": "string",
+      "title": "Box type"
+    },
+    "input": {
+      "type": "object",
+      "title": "Input"
+    },
+    "base": {
+      "type": "object",
+      "title": "Base"
+    },
+    "lid": {
+      "type": "object",
+      "title": "Lid"
+    },
+    "wrapPaper": {
+      "type": "object",
+      "title": "Wrap paper"
+    },
+    "svg": {
+      "type": "string",
+      "title": "SVG dieline"
+    },
+    "notes": {
+      "type": "array",
+      "title": "Notes"
+    }
+  }
+}

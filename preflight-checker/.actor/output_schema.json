@@ -1,0 +1,34 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Preflight output",
+  "properties": {
+    "source": {
+      "type": "string",
+      "title": "Source"
+    },
+    "fileSizeBytes": {
+      "type": "integer",
+      "title": "File size (bytes)"
+    },
+    "verdict": {
+      "type": "string",
+      "title": "Verdict"
+    },
+    "score": {
+      "type": "integer",
+      "title": "Score"
+    },
+    "file": {
+      "type": "object",
+      "title": "File info"
+    },
+    "checks": {
+      "type": "array",
+      "title": "Checks"
+    },
+    "note": {
+      "type": "string",
+      "title": "Note"
+    }
+  }
+}

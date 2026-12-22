@@ -13,5 +13,6 @@
   "defaultRunOptions": {
     "memoryMbytes": 256,
     "timeoutSecs": 120
-  }
+  },
+  "output": "./output_schema.json"
 }
