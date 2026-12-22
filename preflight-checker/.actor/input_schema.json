@@ -8,7 +8,8 @@
       "type": "string",
       "description": "Public URL of a PDF, PNG or JPEG artwork file",
       "editor": "textfield",
-      "example": ""
+      "example": "",
+      "prefill": "https://raw.githubusercontent.com/hubtiger123/apify-foldyn-actors/master/preflight-checker/sample-artwork.png"
     },
     "fileUrls": {
       "title": "Artwork file URLs (batch)",
