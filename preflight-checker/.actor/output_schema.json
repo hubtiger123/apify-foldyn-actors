@@ -2,33 +2,11 @@
   "actorOutputSchemaVersion": 1,
   "title": "Preflight output",
   "properties": {
-    "source": {
+    "dataset": {
       "type": "string",
-      "title": "Source"
-    },
-    "fileSizeBytes": {
-      "type": "integer",
-      "title": "File size (bytes)"
-    },
-    "verdict": {
-      "type": "string",
-      "title": "Verdict"
-    },
-    "score": {
-      "type": "integer",
-      "title": "Score"
-    },
-    "file": {
-      "type": "object",
-      "title": "File info"
-    },
-    "checks": {
-      "type": "array",
-      "title": "Checks"
-    },
-    "note": {
-      "type": "string",
-      "title": "Note"
+      "title": "Results",
+      "description": "Output dataset items",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
     }
   }
 }

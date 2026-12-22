@@ -2,33 +2,11 @@
   "actorOutputSchemaVersion": 1,
   "title": "Dieline output",
   "properties": {
-    "boxType": {
+    "dataset": {
       "type": "string",
-      "title": "Box type"
-    },
-    "input": {
-      "type": "object",
-      "title": "Input"
-    },
-    "base": {
-      "type": "object",
-      "title": "Base"
-    },
-    "lid": {
-      "type": "object",
-      "title": "Lid"
-    },
-    "wrapPaper": {
-      "type": "object",
-      "title": "Wrap paper"
-    },
-    "svg": {
-      "type": "string",
-      "title": "SVG dieline"
-    },
-    "notes": {
-      "type": "array",
-      "title": "Notes"
+      "title": "Results",
+      "description": "Output dataset items",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
     }
   }
 }
