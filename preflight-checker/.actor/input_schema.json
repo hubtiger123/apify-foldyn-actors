@@ -7,19 +7,22 @@
       "title": "Artwork file URL",
       "type": "string",
       "description": "Public URL of a PDF, PNG or JPEG artwork file",
-      "editor": "textfield"
+      "editor": "textfield",
+      "example": ""
     },
     "fileUrls": {
       "title": "Artwork file URLs (batch)",
       "type": "array",
       "description": "Check several files in one run",
-      "editor": "stringList"
+      "editor": "stringList",
+      "example": []
     },
     "fileBase64": {
       "title": "Artwork file (base64)",
       "type": "string",
       "description": "Alternative to URL: base64-encoded file content",
-      "editor": "textarea"
+      "editor": "textarea",
+      "example": ""
     },
     "trimWidthMm": {
       "title": "Trim width (mm)",
@@ -36,17 +39,20 @@
     "requiredBleedMm": {
       "title": "Required bleed (mm)",
       "type": "number",
-      "default": 3
+      "default": 3,
+      "description": "Required bleed (mm)"
     },
     "minDpi": {
       "title": "Minimum effective DPI",
       "type": "number",
-      "default": 300
+      "default": 300,
+      "description": "Minimum effective DPI"
     },
     "expectCmyk": {
       "title": "Expect CMYK",
       "type": "boolean",
-      "default": true
+      "default": true,
+      "description": "Expect CMYK"
     }
   }
 }
