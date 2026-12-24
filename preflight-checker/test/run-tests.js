@@ -1,6 +1,7 @@
 import assert from 'node:assert';
 import zlib from 'node:zlib';
 import { preflight, inspectFile } from '../src/preflight.js';
+import { processInput } from '../src/process-input.js';
 
 function crc32(buf) {
     let table = crc32.table;
@@ -61,9 +62,51 @@ assert.equal(pdfRes.checks.find((c) => c.id === 'bleed').status, 'pass');
 assert.equal(pdfRes.checks.find((c) => c.id === 'pdfx').status, 'pass');
 assert.deepEqual(pdfRes.file.spotColors, ['PANTONE_877_C']);
 
+for (const box of ['BleedBox', 'MediaBox']) {
+    const uneven = Buffer.from(`%PDF-1.6\n/TrimBox [0 0 100 100] /${box} [-2 -10 118 110]\n%%EOF`);
+    const result = preflight(uneven, { trimWidthMm: 35 });
+    assert.equal(result.checks.find(c => c.id === 'bleed').status, 'fail');
+    assert.ok(!result.checks.some(c => c.id === 'trim-size'));
+    if (box === 'BleedBox') assert.equal(result.file.bleedMm, 0.7);
+}
+const png = makePng(10, 10, 72);
+const transparent = Buffer.concat([png.subarray(0, 33), chunk('tRNS', Buffer.alloc(6)), png.subarray(33)]);
+assert.equal(preflight(transparent).checks.find(c => c.id === 'transparency').status, 'warn');
+assert.equal(inspectFile(png.subarray(0, 42)).format, 'unknown');
+const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, 0, 24, 0, 32, 1, 1, 17, 0, 0xff, 0xd9]);
+assert.equal(inspectFile(jpeg).widthPx, 32);
+assert.equal(inspectFile(jpeg.subarray(0, 9)).format, 'unknown');
+assert.throws(() => preflight(png, { requiredBleedMm: -1 }), /requiredBleedMm/);
+assert.throws(() => preflight(png, { trimHeightMm: '210' }), /trimHeightMm/);
+
 // Garbage file
 assert.equal(inspectFile(Buffer.from('hello world')).format, 'unknown');
 assert.equal(preflight(Buffer.from('hello')).verdict, 'NOT PRINT-READY');
+
+const url = 'https://example.com/art.png';
+const charged = [];
+const published = [];
+const run = (input, request) => processInput(input, event => charged.push(event), item => published.push(item), request);
+await run({ fileUrl: url, fileBase64: png.toString('base64') }, (_, { signal }) => {
+    assert.ok(signal instanceof AbortSignal);
+    return new Response(png);
+});
+assert.deepEqual(published.map(item => item.source), [url, 'base64 upload']);
+assert.ok(published.every(item => item.fileSizeBytes === png.length && item.file.format === 'PNG'));
+await assert.rejects(run({ fileUrls: [url, url + '2'] }, source => source === url
+    ? new Response(png) : new Response(null, { status: 404 })), /Download failed/);
+assert.equal(published.length, 3);
+await assert.rejects(run({ fileUrl: url }, () => new Response(null, {
+    headers: { 'content-length': String(50 * 1024 * 1024 + 1) },
+})), /50 MB/);
+const chunk1MiB = Buffer.alloc(1024 * 1024);
+await assert.rejects(run({ fileUrl: url }, () => ({
+    ok: true,
+    headers: new Headers(),
+    body: Array(51).fill(chunk1MiB),
+})), /50 MB/);
+await assert.rejects(run({ fileBase64: 'not base64!' }), /fileBase64/);
+assert.deepEqual(charged, Array(3).fill('file-checked'));
 
 console.log('preflight tests OK');
 console.log(JSON.stringify({ good: { verdict: good.verdict, score: good.score, effDpi: good.file.effectiveDpi },
