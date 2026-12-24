@@ -69,6 +69,9 @@ for (const box of ['BleedBox', 'MediaBox']) {
     assert.ok(!result.checks.some(c => c.id === 'trim-size'));
     if (box === 'BleedBox') assert.equal(result.file.bleedMm, 0.7);
 }
+const clipped = preflight(Buffer.from('%PDF-1.6\n/TrimBox [0 0 100 100] /BleedBox [-10 -10 110 110] /MediaBox [-2 -10 110 110]\n%%EOF'));
+assert.equal(clipped.file.bleedMm, 0.7);
+assert.equal(clipped.checks.find(c => c.id === 'bleed').status, 'fail');
 const png = makePng(10, 10, 72);
 const transparent = Buffer.concat([png.subarray(0, 33), chunk('tRNS', Buffer.alloc(6)), png.subarray(33)]);
 assert.equal(preflight(transparent).checks.find(c => c.id === 'transparency').status, 'warn');

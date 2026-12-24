@@ -89,9 +89,9 @@ function readPdf(buf) {
     info.mediaBox = dimensions(media);
     info.trimBox = dimensions(trim);
     info.bleedBox = dimensions(bleed);
-    const outer = bleed || media;
-    const margin = trim && outer && mm(Math.min(trim.left - outer.left, trim.bottom - outer.bottom,
-        outer.right - trim.right, outer.top - trim.top));
+    const margins = [bleed, media].filter(Boolean).map(outer => trim && Math.min(
+        trim.left - outer.left, trim.bottom - outer.bottom, outer.right - trim.right, outer.top - trim.top));
+    const margin = trim && margins.length ? mm(Math.min(...margins)) : null;
     info.pdfx = /GTS_PDFXVersion\s*\(([^)]+)\)/.exec(text)?.[1] || null;
     info.outputIntent = /\/OutputIntent/.test(text);
     const fonts = [...text.matchAll(/\/BaseFont\s*\/([A-Za-z0-9+\-]+)/g)].map((m) => m[1]);
@@ -183,7 +183,7 @@ export function preflight(buf, options = {}) {
             const bleed = margin;
             info.bleedMm = bleed;
             add('bleed', bleed >= requiredBleedMm ? 'pass' : 'fail',
-                `Minimum BleedBox margin is ${bleed} mm (required ${requiredBleedMm} mm).`,
+                `Minimum usable bleed is ${bleed} mm (required ${requiredBleedMm} mm).`,
                 bleed >= requiredBleedMm ? undefined : `Extend artwork ${requiredBleedMm} mm beyond trim on every side and set the BleedBox.`);
         } else if (info.trimBox && info.mediaBox) {
             const room = margin;
