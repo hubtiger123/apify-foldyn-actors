@@ -72,8 +72,8 @@ function readPdf(buf) {
     if (!head.startsWith('%PDF-')) return null;
     const text = buf.toString('latin1');
     const info = { format: 'PDF', version: head.slice(5, 8) };
-    const box = (name) => {
-        const m = text.match(new RegExp('/' + name + '\\s*\\[([^\\]]+)\\]'));
+    const box = (name, source) => {
+        const m = source.match(new RegExp('/' + name + '\\s*\\[([^\\]]+)\\]'));
         if (!m) return null;
         const coords = m[1].trim().split(/\s+/).map(Number);
         if (coords.length !== 4 || !coords.every(Number.isFinite)) return null;
@@ -83,9 +83,14 @@ function readPdf(buf) {
     };
     const mm = (pt) => r1(pt * 25.4 / 72);
     const dimensions = (b) => b && ({ widthMm: mm(b.right - b.left), heightMm: mm(b.top - b.bottom) });
-    const media = box('MediaBox');
-    const trim = box('TrimBox');
-    const bleed = box('BleedBox');
+    // Prefer direct boxes in the same page object as the first explicit trim.
+    const trimIndex = text.search(/\/TrimBox\s*\[/);
+    const start = text.lastIndexOf('obj', trimIndex);
+    const end = text.indexOf('endobj', trimIndex);
+    const page = trimIndex >= 0 && start >= 0 && end > start ? text.slice(start, end) : text;
+    const media = box('MediaBox', page) || box('MediaBox', text);
+    const trim = box('TrimBox', page);
+    const bleed = box('BleedBox', page);
     info.mediaBox = dimensions(media);
     info.trimBox = dimensions(trim);
     info.bleedBox = dimensions(bleed);
